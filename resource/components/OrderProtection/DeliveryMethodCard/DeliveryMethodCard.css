@@ -1,0 +1,196 @@
+.dm-card {
+  width: 100%;
+}
+
+/* ================= CARD ================= */
+
+.dm-option {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+
+  padding: 22px 22px;
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  column-gap: 18px;
+  align-items: center;
+
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dm-option:hover {
+  border-color: #c7d2fe;
+}
+
+.dm-option.is-active {
+  border-color: #c7d2fe;
+  box-shadow: 0 0 0 2px rgba(1, 70, 213, 0.08);
+}
+
+/* ================= ACESSIBILIDADE ================= */
+
+.dm-option:focus {
+  outline: none;
+}
+
+.dm-option:focus-visible {
+  box-shadow: 0 0 0 3px rgba(1, 70, 213, 0.25);
+}
+
+/* ================= ÍCONE PRINCIPAL ================= */
+
+.dm-icon {
+  width: 44px;
+  height: 64px;
+  border: 1px solid #dbeafe;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2563eb;
+  background: #ffffff;
+}
+
+.dm-icon-svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ================= TEXTO ================= */
+
+.dm-text {
+  min-width: 0;
+}
+
+.dm-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+.dm-desc {
+  font-size: 12px;
+  color: #6b7280;
+  line-height: 1.4;
+  max-width: 520px;
+}
+
+/* ================= LADO DIREITO ================= */
+
+.dm-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* CTA */
+
+.dm-cta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0b4dd9;
+  white-space: nowrap;
+}
+
+/* bolinha pulsante pequena */
+
+.dm-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #16a34a;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.dm-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(22, 163, 74, 0.6);
+  animation: dm-pulse 1.6s infinite;
+}
+
+@keyframes dm-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* ÍCONE TELEFONE */
+
+.dm-phone {
+  color: #9ca3af;
+  display: flex;
+  align-items: center;
+}
+
+.dm-phone svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* CHEVRON */
+
+.dm-chevron {
+  font-size: 22px;
+  color: #93c5fd;
+  line-height: 1;
+  transform: translateY(-1px);
+}
+
+/* ================= ESTADO ATIVO ================= */
+
+.dm-option.is-active .dm-cta {
+  color: #0b4dd9;
+}
+
+.dm-option.is-active .dm-pulse {
+  background: #16a34a;
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 640px) {
+  .dm-option {
+    grid-template-columns: 52px 1fr;
+    grid-template-areas:
+      "icon text"
+      ". right";
+    row-gap: 12px;
+    padding: 18px 16px;
+  }
+
+  .dm-icon {
+    grid-area: icon;
+    width: 42px;
+    height: 58px;
+  }
+
+  .dm-text {
+    grid-area: text;
+  }
+
+  .dm-right {
+    grid-area: right;
+    justify-content: flex-start;
+    gap: 12px;
+  }
+
+  .dm-cta {
+    font-size: 12px;
+    white-space: normal;
+  }
+}

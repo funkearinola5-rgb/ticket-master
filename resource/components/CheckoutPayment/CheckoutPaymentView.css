@@ -1,0 +1,366 @@
+/* ================= PAGE ================= */
+
+.pay-page {
+  background: #eef1f5;
+  width: 100%;
+  min-height: calc(100vh - 128px);
+}
+
+.pay-wrap {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 44px 32px 72px;
+}
+
+.pay-title {
+  font-size: 20px;
+  font-weight: 500;
+  color: #111827;
+  margin: 10px 0 22px;
+}
+
+/* ================= GRID ================= */
+
+.pay-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 28px;
+  align-items: start;
+}
+
+.pay-left,
+.pay-right {
+  min-width: 0;
+}
+
+/* ================= CARD ================= */
+
+.pay-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 18px 18px 20px;
+}
+
+/* ================= FORM ================= */
+
+.pay-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pay-field {
+  position: relative;
+}
+
+.pay-field label {
+  display: block;
+  font-size: 12px;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.pay-field input {
+  width: 100%;
+  height: 40px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  padding: 0 12px;
+  font-size: 13px;
+  color: #111827;
+  outline: none;
+  background: #ffffff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.pay-field input:focus {
+  border-color: #0146d5;
+  box-shadow: 0 0 0 3px rgba(1, 70, 213, 0.12);
+}
+
+/* Campos preenchidos automaticamente via API */
+.pay-field input.input-disabled,
+.pay-field input:read-only {
+  background-color: #f9fafb;
+  color: #6b7280;
+  cursor: not-allowed;
+  border: 1px solid #e5e7eb;
+}
+
+/* ================= CEP FEEDBACK ================= */
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.cep-spinner {
+  position: absolute;
+  right: 12px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #e5e7eb;
+  border-top-color: #0146d5;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.cep-check {
+  position: absolute;
+  right: 12px;
+  color: #16a34a;
+  font-weight: 800;
+  font-size: 16px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ================= GRID 2 ================= */
+
+.pay-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* ================= BUTTON ================= */
+
+.pay-btn {
+  margin-top: 6px;
+  width: 100%;
+  height: 44px;
+  border: none;
+  border-radius: 4px;
+  background: #0146d5;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.2s, transform 0.05s;
+}
+
+.pay-btn:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+.pay-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.pay-btn:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* =====================================================================================
+   TOAST (NOTIFICAÇÃO LATERAL)
+===================================================================================== */
+
+.toast-error {
+  position: fixed;
+  top: 22px;
+  right: 22px;
+  z-index: 10000;
+
+  min-width: 280px;
+  max-width: 360px;
+
+  background: #111827;
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 14px 14px;
+
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  animation: toastIn 0.35s ease both;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* =====================================================================================
+   PIX MODAL
+===================================================================================== */
+
+.pix-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.pix-modal {
+  background: #ffffff;
+  width: 100%;
+  max-width: 420px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  animation: pixModalIn 0.25s ease-out;
+}
+
+@keyframes pixModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* TOP BAR */
+.pix-modal-topbar {
+  background: #0b4dd9;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pix-modal-topbar img {
+  height: 26px;
+  object-fit: contain;
+}
+
+/* CONTENT */
+.pix-modal-content {
+  padding: 20px 22px 22px;
+  text-align: center;
+}
+
+.pix-modal-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+.pix-expiration {
+  font-size: 13px;
+  color: #1f2937;
+  margin-bottom: 14px;
+}
+
+.pix-expiration strong {
+  color: #dc2626;
+}
+
+/* QR */
+.pix-qrcode {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.pix-qrcode img {
+  width: 220px;
+  height: 220px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  padding: 8px;
+  background: #ffffff;
+}
+
+/* Copy */
+.pix-copy {
+  width: 100%;
+  height: 40px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 0 12px;
+  font-size: 12px;
+  background: #f9fafb;
+  margin-bottom: 10px;
+  cursor: pointer;
+  text-align: center;
+}
+
+/* Buttons */
+.pix-btn {
+  width: 100%;
+  height: 42px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #16a34a;
+  color: #ffffff;
+  transition: filter 0.2s, transform 0.05s;
+}
+
+.pix-btn:hover:not(:disabled) {
+  filter: brightness(0.95);
+}
+
+.pix-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.pix-btn + .pix-btn {
+  margin-top: 8px;
+  background: #e5e7eb;
+  color: #111827;
+}
+
+.pix-btn-close:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* =====================================================================================
+   RESPONSIVO
+===================================================================================== */
+
+@media (max-width: 1024px) {
+  .pay-wrap {
+    padding: 28px 16px 48px;
+  }
+
+  .pay-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .pay-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  /* toast embaixo no mobile */
+  .toast-error {
+    top: auto;
+    right: 14px;
+    left: 14px;
+    bottom: 14px;
+    max-width: none;
+    min-width: 0;
+  }
+
+  .pix-modal {
+    margin: 0 14px;
+  }
+}
